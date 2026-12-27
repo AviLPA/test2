@@ -1,0 +1,12 @@
+# Secrets: never commit these
+.env*
+!.env.example
+
+# Installed or generated
+node_modules/
+.vercel/
+.DS_Store
+
+# Earlier versions of the game. They contain the answers.
+/web/
+/game/
