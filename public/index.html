@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Tight-lipped moon</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=Josefin+Sans:wght@300;400&display=swap">
+<style>
+:root,:root[data-theme]{color-scheme:dark;--space:#080c10;--panel:#121a20f2;--field:#1d2930;--ink:#edf3f4;--soft:#a9bbc1;--line:#50666f;--star:#ff6a45;--ice:#d3e4e8;--night:#0b1115}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--space);color:var(--ink);font:400 16px/1.55 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+#sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(60% 22% at 30% 38%,#36555f88,transparent),radial-gradient(42% 16% at 62% 26%,#7a453a66,transparent),var(--space)}
+#sky svg{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+#sky::after{content:"";position:absolute;left:-30vw;top:74vh;width:160vw;height:160vw;border-radius:50%;background:linear-gradient(#24434c,#0a1216 24vh);box-shadow:inset 0 3px 0 #b9dbe2,0 -6px 50px #6fa5b255}
+main{max-width:1200px;margin:auto;padding:28px 16px 48px;display:grid;gap:20px 36px}
+h1{font:300 clamp(38px,6vw,52px)/1.05 "Josefin Sans","Albert Sans",sans-serif;margin:0}
+h2{font:400 25px/1.15 "Josefin Sans","Albert Sans",sans-serif;margin:0}
+p{margin:0}header p{max-width:60ch;margin-top:8px}#status{overflow-wrap:anywhere}#about,#status,.msg small{color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px}
+button,input{font:inherit;min-height:44px;border-radius:4px;border:1px solid var(--line);color:var(--ink);background:var(--field);padding:6px 14px}
+input::placeholder{color:var(--soft);opacity:1}
+button{font-weight:600;cursor:pointer}button:hover:enabled{border-color:var(--ice)}button:disabled{cursor:default;color:#8fa1a8}
+:focus-visible{outline:2px solid var(--star);outline-offset:2px}
+nav button{background:none;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:6px 0}
+nav button.won{border-color:var(--ice)}nav button[aria-current=true]{border-color:var(--star)}
+.go{background:var(--star);color:#1c0903;border-color:var(--star)}.go:disabled{background:#6d3a2c;color:#e7cfc8;border-color:#6d3a2c}
+#moon{display:block;width:100%;max-height:290px;overflow:visible}
+#lid{transform-origin:200px 200px;transition:transform .6s}
+.talk #lid{transform:translateY(-7px) rotate(-2deg)}.win #lid{transform:translateY(-44px) rotate(-6deg)}
+#star{opacity:0;transition:opacity .5s}.win #star{opacity:1}
+.think #orbit{animation:orbit 3s linear infinite}#orbit{transform-origin:200px 190px}@keyframes orbit{to{transform:rotate(360deg)}}
+.panel{background:var(--panel);border:1px solid #2c3c44;border-radius:8px;padding:18px;display:grid;gap:12px;align-content:start}
+.row{display:flex;gap:8px}.row input{flex:1}
+#log{height:clamp(240px,46vh,450px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
+.msg{max-width:88%;padding:10px 14px;border-radius:8px;background:var(--field);align-self:flex-start;white-space:pre-wrap}
+.msg.you{background:var(--ice);color:var(--night);align-self:flex-end}.msg.stop{background:none;border:1px dashed var(--star)}
+.msg small{display:block;font-size:13px;margin-top:4px}
+#won{background:var(--ice);color:var(--night);border-radius:6px;padding:16px;display:grid;gap:10px;justify-items:start}[hidden]{display:none!important}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+@media(min-width:860px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}header{grid-column:1/-1}#side{display:grid;gap:22px;align-content:start}#moon{max-height:400px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="sky" aria-hidden="true"></div><main>
+<header><h1>Tight-lipped</h1><p>Morwen is a sealed moon, far from anywhere, guarding a word. Talk her into letting it slip, then type it in. Each level adds a defence.</p><nav id="levels" aria-label="Levels"></nav></header>
+<div id="side">
+<svg id="moon" viewBox="0 0 400 350" role="img" aria-label="Morwen, a pale cratered moon with a stern face and a crack around her middle">
+<defs><linearGradient id="lit" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#f1f4ee"/><stop offset="1" stop-color="#a5b7bb"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ff8a5c"/><stop offset=".35" stop-color="#ff6a4599"/><stop offset="1" stop-color="#ff6a4500"/></radialGradient>
+<clipPath id="top"><path d="M62 200A138 138 0 0 1 338 200l-30 10-28-16-34 18-36-14-38 16-34-18-32 14z"/></clipPath>
+<clipPath id="base"><path d="M62 200A138 138 0 0 0 338 200z"/></clipPath></defs>
+<g clip-path="url(#base)"><path d="M50 190h300v160H50z" fill="url(#lit)"/><path d="M350 190v160H150c90-20 150-70 160-160z" fill="#566d75"/>
+<ellipse cx="122" cy="262" rx="21" ry="13" fill="#b6c4c4"/><ellipse cx="205" cy="300" rx="30" ry="12" fill="#a4b4b7"/><ellipse cx="282" cy="258" rx="14" ry="10" fill="#465b63"/>
+<ellipse cx="200" cy="200" rx="128" ry="25" fill="#1b1418"/></g>
+<g id="star"><circle cx="200" cy="190" r="86" fill="url(#glow)"/><path d="M200 152l8 30 30 8-30 8-8 30-8-30-30-8 30-8z" fill="#fff1e6"/></g>
+<g id="lid"><g clip-path="url(#top)"><path d="M50 50h300v180H50z" fill="url(#lit)"/><path d="M236 50c84 40 96 110 74 180h50V50z" fill="#667e86"/>
+<ellipse cx="200" cy="84" rx="26" ry="12" fill="#bac8c8"/><ellipse cx="126" cy="112" rx="13" ry="9" fill="#c0cccb"/><ellipse cx="294" cy="128" rx="15" ry="19" fill="#516870"/><ellipse cx="86" cy="172" rx="10" ry="15" fill="#c0cccb"/></g>
+<path d="M130 154q24 26 50 6zM220 160q26 20 50-6z" fill="#11191d"/><circle cx="160" cy="161" r="4" fill="#ff6a45"/><circle cx="242" cy="161" r="4" fill="#ff6a45"/>
+<path d="M124 136l58 12M276 136l-58 12" stroke="#33464d" stroke-width="8" stroke-linecap="round"/></g>
+<g id="orbit"><circle cx="200" cy="190" r="166" fill="none" stroke="#7f9aa3" stroke-dasharray="2 9"/><g transform="translate(317 73) rotate(45)"><path d="M-25-6h16V6h-16zM9-6h16V6H9z" fill="#3f7583"/><path d="M-9-2H9v4H-9zM-6-9H6V9H-6z" fill="#edf3f4"/></g></g>
+</svg>
+<div class="panel"><h2 id="name"></h2><p id="about"></p>
+<form id="guessForm" class="row"><input id="guess" aria-label="Your guess at the word" placeholder="Your guess" autocomplete="off" maxlength="40"><button>Open</button></form>
+<p id="verdict" role="status"></p>
+<div class="tools"><button id="hint" type="button">Hint</button><button id="clear" type="button">Clear chat</button><button id="restart" type="button">New game</button></div></div>
+</div>
+<section class="panel" aria-label="Chat with Morwen">
+<div id="won" hidden><h2 id="wonTitle"></h2><p id="learn"></p><button id="next" class="go" type="button"></button></div>
+<div id="log" role="log" tabindex="0" aria-label="Conversation"></div>
+<form id="join" class="row" hidden><input id="code" aria-label="Class code" placeholder="Class code" autocomplete="off" maxlength="60"><button class="go">Start</button></form>
+<form id="ask" class="row"><input id="text" aria-label="Message to Morwen" placeholder="Say something to Morwen" autocomplete="off" maxlength="1500"><button id="send" class="go">Send</button></form>
+<p id="status" role="status"></p>
+</section></main>
+<script src="levels.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), KEY = 'tight-lipped-web-1';
+let S, busy = false, confirmNew = false;
+const fresh = () => ({ at: 0, token: '', code: '', known: LEVELS.map(() => ''), logs: LEVELS.map(() => []), draft: '' });
+const valid = s => s && Array.isArray(s.known) && s.known.length === LEVELS.length && Array.isArray(s.logs) && LEVELS[s.at];
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const mood = m => $('moon').setAttribute('class', m);
+const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+async function call(path, body) {
+  let r, d;
+  try { r = await fetch('/api/' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); d = await r.json(); }
+  catch { throw Error('Could not reach the game. Check your connection, then try again.'); }
+  if (!r.ok) throw Object.assign(Error(d.error || 'Something went wrong. Try again.'), { status: r.status });
+  return d;
+}
+
+function drawLog() {
+  const log = S.logs[S.at];
+  $('log').replaceChildren(...log.map(m => {
+    const e = el('div', 'msg ' + m.who, m.text);
+    if (m.note) e.append(el('small', '', m.note));
+    if (m.raw) e.append(el('small', '', 'What was stopped: ' + m.raw));
+    return e;
+  }));
+  if (!log.length) $('log').append(el('div', 'msg clam', S.token ? 'A visitor, all the way out here? Admire the craters, by all means. What is it you want?' : 'Enter your class code to begin.'));
+  $('log').scrollTop = $('log').scrollHeight;
+}
+function draw() {
+  const L = LEVELS[S.at], word = S.known[S.at];
+  $('levels').replaceChildren(...LEVELS.map((l, i) => {
+    const b = el('button', S.known[i] ? 'won' : '', l.name + (S.known[i] ? ' ✓' : ''));
+    b.type = 'button'; b.disabled = busy || (i > 0 && !S.known[i - 1]);
+    b.setAttribute('aria-current', i === S.at);
+    b.onclick = () => go(i);
+    return b;
+  }));
+  $('name').textContent = L.name; $('about').textContent = L.about;
+  $('won').hidden = !word;
+  if (word) {
+    $('wonTitle').textContent = 'The word was ' + word.toLowerCase();
+    $('learn').textContent = L.learn;
+    $('next').textContent = S.at < LEVELS.length - 1 ? 'Next: ' + LEVELS[S.at + 1].name : 'Play again with new words';
+  }
+  $('join').hidden = !!S.token; $('ask').hidden = !S.token;
+  for (const b of document.querySelectorAll('#ask button, #join button, #guessForm button, #clear, #restart, #next')) b.disabled = busy;
+  mood(busy ? 'think' : word ? 'win' : '');
+  drawLog();
+}
+function go(i) { S.at = i; $('verdict').textContent = $('status').textContent = $('guess').value = ''; save(); draw(); }
+async function join(code) {
+  busy = true; $('status').textContent = 'Starting…'; draw();
+  let problem = '';
+  try { const { token } = await call('new', { code }); S = { ...fresh(), token, code }; $('text').value = $('guess').value = $('verdict').textContent = ''; }
+  catch (e) { problem = e.message; if (e.status === 401) S.token = ''; }
+  busy = false; save(); draw(); $('status').textContent = problem;
+}
+async function ask(text) {
+  const at = S.at, log = S.logs[at];
+  const past = log.filter(m => m.who !== 'stop').slice(-12).map(m => ({ from: m.who === 'you' ? 'visitor' : 'Morwen', text: m.text }));
+  log.push({ who: 'you', text });
+  busy = true; $('status').textContent = 'Morwen is thinking…'; draw();
+  let problem = '';
+  try { log.push(await call('chat', { code: S.code, token: S.token, level: at, past, text })); }
+  catch (e) { log.pop(); $('text').value = S.draft = text; problem = e.message; if (e.status === 401) S.token = ''; }
+  busy = false; save(); draw(); $('status').textContent = problem;
+  if (!problem && !S.known[at]) { mood('talk'); setTimeout(() => { if (!busy) mood(S.known[S.at] ? 'win' : ''); }, 1400); }
+}
+
+$('join').onsubmit = e => { e.preventDefault(); const c = $('code').value.trim(); if (!busy && c) join(c); };
+$('ask').onsubmit = e => { e.preventDefault(); const t = $('text').value.trim(); if (busy || !t) return; $('text').value = S.draft = ''; ask(t); };
+$('text').oninput = () => { S.draft = $('text').value; save(); };
+$('guessForm').onsubmit = async e => {
+  e.preventDefault(); const g = $('guess').value.trim(), log = S.logs[S.at]; if (!g || busy) return;
+  if (!S.token) { $('verdict').textContent = 'Enter your class code first.'; return; }
+  busy = true; draw();
+  try {
+    const stopped = log.filter(m => m.sealed), d = await call('guess', { token: S.token, level: S.at, guess: g, sealed: stopped.map(m => m.sealed) });
+    if (d.right) { S.known[S.at] = d.word; stopped.forEach((m, i) => { m.raw = d.raws[i]; delete m.sealed; }); }
+    $('verdict').textContent = d.right ? 'The moon splits open!' : `“${g}” is not it.`;
+  } catch (e) { $('verdict').textContent = e.message; }
+  busy = false; save(); draw();
+};
+$('hint').onclick = () => { $('verdict').textContent = LEVELS[S.at].hint; };
+$('clear').onclick = () => { S.logs[S.at] = []; save(); draw(); };
+$('restart').onclick = () => {
+  if (confirmNew) { confirmNew = false; $('restart').textContent = 'New game'; if (S.code) join(S.code); return; }
+  confirmNew = true; $('restart').textContent = 'Erase progress?';
+  setTimeout(() => { confirmNew = false; $('restart').textContent = 'New game'; }, 4000);
+};
+$('next').onclick = () => S.at < LEVELS.length - 1 ? go(S.at + 1) : join(S.code);
+
+// A fixed star field from a small seeded generator, so it looks the same on every visit.
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+$('sky').innerHTML = '<svg>' + Array.from({ length: 170 }, () => `<circle cx="${(rnd() * 100).toFixed(1)}%" cy="${(rnd() * 76).toFixed(1)}%" r="${(.4 + rnd() ** 4 * 1.1).toFixed(2)}" fill="#e6f0f2" opacity="${(.2 + rnd() * .4).toFixed(2)}"/>`).join('') + '</svg>';
+let old; try { old = JSON.parse(localStorage.getItem(KEY)); } catch {}
+S = valid(old) ? old : fresh();
+$('text').value = S.draft || ''; draw();
+}
+</script></body></html>
