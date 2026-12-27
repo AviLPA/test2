@@ -1,0 +1,17 @@
+{
+  "name": "tight-lipped",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node test/dev.js",
+    "test": "node test/run.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "express": "^5.3.0"
+  }
+}

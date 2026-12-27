@@ -6,7 +6,7 @@ How Tight-lipped fits together, and the order to build it in. Working rules are 
 
 ```mermaid
 flowchart LR
-  P[Player's browser<br/>public/] -->|class code, messages, guesses| S[Express server<br/>on Render]
+  P[Player's browser<br/>index.html] -->|class code, messages, guesses| S[Express server<br/>on Render]
   S -->|instructions + message| C[Claude API]
   C -->|reply| S
   S -->|checked reply| P
@@ -15,7 +15,7 @@ flowchart LR
 
 The browser only draws the game. The server knows the words, runs the defences and holds the API key.
 
-## Files to build
+## Files
 
 ```
 .
@@ -24,7 +24,7 @@ The browser only draws the game. The server knows the words, runs the defences a
 ├── package.json         scripts and dependencies
 ├── .gitignore           .env*, node_modules, .vercel, and the old folders
 ├── .env.example         variable names only, no real values
-├── server.js            starts Express, serves public/, connects the routes
+├── server.js            starts Express, serves the page, connects the routes
 ├── routes/
 │   ├── new.js           starts a game
 │   ├── chat.js          sends a message through the defences
@@ -33,11 +33,10 @@ The browser only draws the game. The server knows the words, runs the defences a
 │   ├── rules.js         words, Morwen's instructions, filters (the answer key)
 │   ├── game.js          encrypted tokens, class code, rate limit
 │   └── claude.js        the only file that calls Claude
-├── public/              everything here is visible to players
-│   ├── index.html       the page, its styles and its script
-│   └── levels.js        level names, descriptions, hints, lessons
+├── index.html           the page: styles, script, level names, hints, lessons (visible to players)
 └── test/
     ├── fake-claude.js   scripted stand-in, free to run
+    ├── dev.js           runs the game with the fake Claude
     └── run.js           the tests
 ```
 
@@ -49,7 +48,7 @@ Where to find the earlier version of each part (on the teacher's computer only, 
 | `routes/*.js` | `web/api/*.js` |
 | `lib/game.js` | `web/lib/server.js` |
 | `lib/rules.js`, `lib/claude.js` | the same names in `web/lib/` |
-| `public/` | `web/public/` |
+| `index.html` | `web/public/` |
 | `test/` | `web/test/` |
 
 The main change is that Vercel ran each file in `web/api/` as a separate function. Render runs one server that stays on, so `server.js` connects them all.
@@ -154,7 +153,7 @@ In the [Render dashboard](https://dashboard.render.com), choose **New > Web Serv
 Each step is one branch, one pull request and one deploy.
 
 - [x] **0. Set up GitHub.** Create the repository. Commit `.gitignore` first, then these two files. *Learn: repository, commit, push.*
-- [ ] **1. Hello, Render.** `server.js` serves a simple page from `public/`. Deploy it. *Learn: web service, build and start commands, logs.*
+- [ ] **1. Hello, Render.** `server.js` serves a simple page. Deploy it. *Learn: web service, build and start commands, logs.*
 - [ ] **2. The page.** Add the moon, level tabs and chat panel, with no real replies. *Learn: branch, pull request, review, deploy on merge.*
 - [ ] **3. Morwen replies.** Add `/api/chat` for level 1, plus the fake Claude. *Learn: secrets, `.env`, Render's Environment page.*
 - [ ] **4. A real game.** Add tokens, the class code, `/api/new` and `/api/guess`. *Learn: why the browser cannot be trusted.*

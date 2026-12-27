@@ -6,7 +6,7 @@ This is a class project. Students rebuild the game step by step to learn **GitHu
 
 ## Status
 
-Starting over. The repository is set up, and the new app is not built yet.
+The page, the server and the game logic are built and pass the tests against the fake Claude.
 
 - `web/` is the earlier version, built for Vercel. It works. Use it as reference and reuse its logic.
 - `game/` is the first version, a claude.ai page. Reference only.
@@ -23,7 +23,7 @@ Update this section and the checklist in map.md as steps are finished.
 
 ## Commands
 
-These are the commands the new app must provide:
+Commands:
 
 | Command | What it does |
 |---|---|
@@ -56,7 +56,7 @@ These are the commands the new app must provide:
 
 ## Rules the game depends on
 
-1. The words, Morwen's instructions and her weak spots stay on the server. Nothing in `public/` may contain them.
+1. The words, Morwen's instructions and her weak spots stay on the server. `index.html` must never contain them, and `server.js` must never serve the whole folder.
 2. The browser holds its game only as an encrypted token. The server never trusts a level, word or win that the browser claims.
 3. Every chat request checks the class code and the message length (1,500 characters) before calling Claude.
 4. If the reviewer's verdict is missing or unclear, block the reply.
